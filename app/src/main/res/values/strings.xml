@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Cloud Gallery</string>
+    <string name="notification_channel_transfers_name">File Transfers</string>
+    <string name="notification_channel_transfers_desc">Progress and completion updates for Drive uploads and downloads</string>
+    <string name="notification_channel_sync_name">Library Sync</string>
+    <string name="notification_channel_sync_desc">Background Google Drive metadata synchronization</string>
+</resources>

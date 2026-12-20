@@ -1,0 +1,28 @@
+# Gradle & Android Studio
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
+
+# Build outputs (distribute APKs/AABs via GitHub Releases, never in Git history)
+*.apk
+*.aab
+*.ap_
+
+# Signing keys & credentials (NEVER commit release keystores or passwords)
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+google-services.json
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
