@@ -4,6 +4,150 @@ A local-first, privacy-focused **Android Gallery, Google Drive Client, and Multi
 
 Cloud Gallery turns Google Drive folders into a fast, native gallery experience while keeping every connected Google account strictly isolated.
 
+> **Source-First Security Model (No Prebuilt APK Attached):**  
+> Google Cloud enforces global uniqueness on `(Package Name + SHA-1)`. To protect user privacy and ensure **you** own your Google Cloud project, OAuth client, and signing certificate, Cloud Gallery is distributed as **open source**. Inspect or audit the code (yourself or with your AI coding agent), build & sign your own APK, get **your** unique SHA-1, and connect your own Google Cloud Console.
+
+---
+
+## Quick Start: Audit With an AI Agent, Build APK & Connect Google Drive
+
+### Step 1 — Clone the Repository
+
+```bash
+git clone https://github.com/TechGpt-X/Cloud-Drive.git
+cd Cloud-Drive
+```
+
+### Step 2 — Security Audit & Build (Copy-Paste Prompt for Your AI Agent)
+
+Before installing any open-source app with Google Drive access, you can pass this repository to your AI coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, etc.) using this prompt:
+
+```text
+Inspect this entire Android codebase (Cloud Gallery / Cloud Drive) for any security, privacy, or data-loss issues—especially OAuth token handling, LogSanitizer redaction, Android Keystore encryption, ZipSafety path traversal, FileProvider exposure, strict multi-account isolation, and Free Up Device Storage backup verification before local deletion.
+
+After verifying the security checks:
+1. Run `./gradlew :app:testDebugUnitTest :app:lintDebug` and report the results.
+2. Build a signed Debug or Release APK for me (or guide me to sign with my private `.jks` keystore).
+3. Extract and display the built APK's exact Package Name and SHA-1 fingerprint.
+4. Give me the direct Google Cloud Console links and step-by-step instructions to register my SHA-1 and test Gmail account so I can sign in.
+```
+
+---
+
+### Step 3 — Build & Sign Your APK Manually (Alternative to AI Agent)
+
+**Prerequisites:** JDK 17, Android SDK 35 (`minSdk = 26`, `targetSdk = 35`), or Android Studio Ladybug+.
+
+#### Option A: Build a Debug APK (Fastest for Personal Testing)
+
+- **Windows (PowerShell):**
+  ```powershell
+  .\gradlew.bat :app:assembleDebug
+  ```
+- **macOS / Linux:**
+  ```bash
+  ./gradlew :app:assembleDebug
+  ```
+- Output APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+#### Option B: Build a Signed Release APK (R8 Minified & Resource-Shrunk)
+
+1. Generate your own private `.jks` keystore **outside** the repository (never commit `.jks` files or passwords to Git):
+   ```bash
+   keytool -genkeypair -v -keystore ../cloud-gallery-release.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias cloudgallery
+   ```
+   *(Or in Android Studio: **Build → Generate Signed Bundle / APK → APK → Create new...**)*
+
+2. Export signing variables for your current terminal session and build:
+   - **Windows (PowerShell):**
+     ```powershell
+     $env:CLOUD_GALLERY_RELEASE_STORE_FILE = "C:\path\outside\repo\cloud-gallery-release.jks"
+     $env:CLOUD_GALLERY_RELEASE_STORE_PASSWORD = "<your-store-password>"
+     $env:CLOUD_GALLERY_RELEASE_KEY_ALIAS = "cloudgallery"
+     $env:CLOUD_GALLERY_RELEASE_KEY_PASSWORD = "<your-key-password>"
+
+     .\gradlew.bat :app:assembleRelease
+     ```
+   - **macOS / Linux:**
+     ```bash
+     export CLOUD_GALLERY_RELEASE_STORE_FILE="/path/outside/repo/cloud-gallery-release.jks"
+     export CLOUD_GALLERY_RELEASE_STORE_PASSWORD="<your-store-password>"
+     export CLOUD_GALLERY_RELEASE_KEY_ALIAS="cloudgallery"
+     export CLOUD_GALLERY_RELEASE_KEY_PASSWORD="<your-key-password>"
+
+     ./gradlew :app:assembleRelease
+     ```
+- Output APK: `app/build/outputs/apk/release/app-release.apk`
+
+#### Run Unit Tests & Android Lint
+
+```bash
+# Windows: .\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:testDebugUnitTest :app:lintDebug
+```
+
+---
+
+### Step 4 — Get Your APK's SHA-1 Fingerprint
+
+Use any of these 5 methods to copy **your** build's SHA-1 fingerprint (SHA-1 is a public certificate hash; keep your `.jks` keystore and passwords private):
+
+1. **Right Inside Cloud Gallery (Easiest)**:
+   Install your built APK on your phone and open **Settings → Google OAuth, Signing & SHA-1** (or **Accounts → ?**). The app automatically detects and displays the active APK's **Package Name**, **Build Type (`Debug`/`Release`)**, **SHA-1**, and **SHA-256** with 1-tap Copy buttons and clickable Google Cloud links.
+2. **Directly From Any Signed APK (`apksigner`)**:
+   ```bash
+   apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+   ```
+3. **From Your Debug Keystore (`keytool`)**:
+   ```bash
+   # Windows PowerShell:
+   keytool -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android
+
+   # macOS / Linux:
+   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+   ```
+4. **From Your Release Keystore (`keytool`)**:
+   ```bash
+   keytool -list -v -keystore /path/to/cloud-gallery-release.jks -alias cloudgallery
+   ```
+5. **Android Studio**:
+   Open **Gradle → Tasks → android → signingReport** (or **Google Play Console → Release → Setup → App integrity** if distributing via Play App Signing).
+
+---
+
+### Step 5 — Google Cloud Console Setup (Direct Clickable Links)
+
+Open these pages in order using your own Google account to enable Drive access for **your** built APK:
+
+1. **Create a Google Cloud Project**  
+   Link: https://console.cloud.google.com/projectcreate  
+   Create a project (e.g., `Cloud Gallery`) and keep it selected in the top dropdown.
+
+2. **Enable Google Drive API v3**  
+   Link: https://console.cloud.google.com/apis/library/drive.googleapis.com  
+   Click **Enable**.
+
+3. **Initialize Google Auth Platform & Branding (OAuth Consent Screen)**  
+   Start / Overview: https://console.cloud.google.com/auth/overview  
+   Branding: https://console.cloud.google.com/auth/branding  
+   - Set **App name** (`Cloud Gallery`), **User support email**, **Audience** (`External`, or `Internal` for Google Workspace), and **Developer contact email**.
+
+4. **Add Your Gmail(s) as Test Users**  
+   Link: https://console.cloud.google.com/auth/audience  
+   Keep Publishing Status in **Testing** mode and click **+ Add users** to add every Google account email you plan to connect inside the app (up to 100 accounts without full Google verification).
+
+5. **Add the Google Drive Scope**  
+   Link: https://console.cloud.google.com/auth/scopes  
+   Click **Add or remove scopes** and add `https://www.googleapis.com/auth/drive` → **Update** → **Save**.  
+   *(Note: `drive` is a Google Restricted Scope. Stay in Testing mode for personal/self-hosted use; public distribution beyond Test Users requires Google OAuth App Verification.)*
+
+6. **Create the Android OAuth Client (Package Name + Your SHA-1)**  
+   Link: https://console.cloud.google.com/auth/clients *(classic fallback: https://console.cloud.google.com/apis/credentials)*  
+   - Click **+ Create Client** → **Application type: Android**.
+   - **Package name**: `com.cloudgallery.app` *(or your custom `applicationId` if you modified `app/build.gradle.kts`)*.
+   - **SHA-1 certificate fingerprint**: paste **your** SHA-1 from Step 4.
+   - Click **Create**. *(Wait 1–2 minutes for Google's servers to propagate, then open **Cloud Gallery → Accounts → +** and sign in!)*
+
 ---
 
 ## Key Features
@@ -65,140 +209,6 @@ app/src/main/java/com/cloudgallery/app/
 ├── worker/                  # UploadWorker, DownloadWorker, SyncWorker, NotificationHelper
 └── ui/                      # Theme, reusable components, NavHost, and all feature screens
 ```
-
----
-
-## Prerequisites & Building From Source
-
-- **JDK**: Java 17 (`Temurin 17` or Android Studio JBR)
-- **Android SDK**: `compileSdk = 35`, `targetSdk = 35`, `minSdk = 26`
-- **Android Studio**: Ladybug or newer (or command-line Gradle wrapper included)
-
-### Clone & Build Debug APK
-
-```bash
-git clone https://github.com/TechGpt-X/Cloud-Drive.git
-cd Cloud-Drive
-```
-
-**Windows (PowerShell):**
-```powershell
-.\gradlew.bat :app:assembleDebug
-```
-**macOS / Linux:**
-```bash
-./gradlew :app:assembleDebug
-```
-Output: `app/build/outputs/apk/debug/app-debug.apk`
-
-### Run Tests & Lint
-
-```powershell
-# Unit, Room migration, MockWebServer API/sync, WorkManager, and Compose UI tests
-.\gradlew.bat :app:testDebugUnitTest
-
-# Android Lint
-.\gradlew.bat :app:lintDebug
-```
-
----
-
-## Google Cloud Console Setup (Required for OAuth Sign-In)
-
-Cloud Gallery ships with **zero hardcoded credentials, API keys, or OAuth client secrets**. Android OAuth authenticates using your app's **Package Name** (`com.cloudgallery.app`) paired with your APK's **SHA-1 signing certificate fingerprint**.
-
-All of the links below are also clickable directly inside the app at **Settings → Sign APK, Get SHA-1 & Cloud Setup Links**.
-
-1. **Create a Google Cloud Project**
-   - Open: https://console.cloud.google.com/projectcreate
-   - Create a project (for example, `Cloud Gallery`) and keep it selected at the top.
-
-2. **Enable Google Drive API v3**
-   - Open: https://console.cloud.google.com/apis/library/drive.googleapis.com
-   - Click **Enable**.
-
-3. **Configure OAuth Consent Screen / Branding**
-   - Open: https://console.cloud.google.com/auth/branding *(or start at https://console.cloud.google.com/auth/overview)*
-   - Set **App name** (`Cloud Gallery`), **User support email**, **Audience** (`External`, or `Internal` for Google Workspace), and **Developer contact email**.
-
-4. **Add Test Users (While in Testing Mode)**
-   - Open: https://console.cloud.google.com/auth/audience
-   - Under **Test users**, add every Google account email address you want to connect inside Cloud Gallery (up to 100 accounts without full Google verification).
-
-5. **Add Google Drive Scope**
-   - Open: https://console.cloud.google.com/auth/scopes
-   - Add scope: `https://www.googleapis.com/auth/drive`
-   - *(Note: `drive` is a Google Restricted Scope. For personal/testing use, keep the app in **Testing** mode with Test Users added. Public distribution for all Google users requires Google OAuth App Verification.)*
-
-6. **Create the Android OAuth Client**
-   - Open: https://console.cloud.google.com/auth/clients *(classic view: https://console.cloud.google.com/apis/credentials)*
-   - Click **Create Client** → **Application type: Android**.
-   - **Package name**: `com.cloudgallery.app`
-   - **SHA-1 certificate fingerprint**: paste your APK's SHA-1 (see below).
-
----
-
-## Release APK Signing & SHA-1 Explained
-
-### Prebuilt Signed Release APK Identity (`v1.0.0`)
-If you install the prebuilt `app-release.apk` attached on GitHub Releases:
-- **Package Name (`applicationId`)**: `com.cloudgallery.app`
-- **Release SHA-1**: `18:35:10:4A:81:BE:8E:50:66:1E:EE:4F:5B:BC:EE:AB:82:0F:35:F6`
-- **Release SHA-256**: `5B:16:9A:74:46:54:A6:A9:44:F8:30:4B:50:26:1F:DB:6B:99:E5:15:33:8B:C1:D2:E5:37:61:AA:E9:66:D7:25`
-
-> **Important Note About SHA-1 & Prebuilt APKs vs. Building From Source:**
-> - **Is SHA-1 public/shareable?** **Yes.** SHA-1 is a public certificate fingerprint hash—never a secret. **Never** share or commit your `.jks`/`.keystore` file or keystore passwords (`.gitignore` excludes them automatically).
-> - **Why can't two different Google Cloud projects register the exact same `(Package Name + SHA-1)`?** Google enforces global uniqueness for `(package_name, SHA-1)` across all Google Cloud & Firebase projects.
-> - Therefore:
->   - **If you build from source (or re-sign the APK with your own `.jks` keystore)**: your APK gets **your own unique SHA-1**, which the app displays automatically inside **Settings → Google OAuth, Signing & SHA-1** so you can register it in your own Google Cloud Console.
->   - **If you install the prebuilt Release APK without re-signing**: its OAuth client belongs to the release publisher's Google Cloud project (or re-sign it with your own keystore if you want to link it to your own Cloud Console).
-
----
-
-### How to Sign Your Own Release APK
-
-1. **Generate a private `.jks` keystore outside the repository** (keep this file & password backed up safely—never commit to Git):
-   ```powershell
-   keytool -genkeypair -v -keystore "C:\path\outside\repo\cloud-gallery-release.jks" -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias cloudgallery
-   ```
-   *(Or in Android Studio: **Build → Generate Signed Bundle / APK → APK → Create new...**)*
-
-2. **Set signing environment variables (or local `~/.gradle/gradle.properties`) and build:**
-   ```powershell
-   $env:CLOUD_GALLERY_RELEASE_STORE_FILE = "C:\path\outside\repo\cloud-gallery-release.jks"
-   $env:CLOUD_GALLERY_RELEASE_STORE_PASSWORD = "<your-store-password>"
-   $env:CLOUD_GALLERY_RELEASE_KEY_ALIAS = "cloudgallery"
-   $env:CLOUD_GALLERY_RELEASE_KEY_PASSWORD = "<your-key-password>"
-
-   .\gradlew.bat :app:assembleRelease
-   ```
-   Signed output: `app/build/outputs/apk/release/app-release.apk` (R8-minified & resource-shrunk).
-
----
-
-### 5 Ways to Get Your SHA-1 Fingerprint
-
-1. **Right Inside Cloud Gallery (Easiest)**:
-   Install your signed Debug or Release APK, then open **Settings → Google OAuth, Signing & SHA-1** (or **Accounts → ?**). The app reads the active APK's live certificate at runtime and displays **Package Name**, **Build Type (`Debug` / `Release`)**, **SHA-1**, and **SHA-256** with 1-tap Copy buttons.
-2. **Release Keystore (`keytool`)**:
-   ```powershell
-   keytool -list -v -keystore "C:\path\to\cloud-gallery-release.jks" -alias cloudgallery
-   ```
-3. **Debug Keystore (`keytool`)**:
-   ```powershell
-   # Windows PowerShell
-   keytool -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android
-
-   # macOS / Linux
-   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
-   ```
-4. **Directly From Any Signed `.apk` (`apksigner`)**:
-   ```powershell
-   apksigner verify --print-certs app-release.apk
-   ```
-5. **Android Studio & Google Play Console**:
-   - **Android Studio**: Gradle pane → `Tasks → android → signingReport`
-   - **Google Play Console** (if publishing `.aab` with Play App Signing): **Release → Setup → App integrity → App signing key certificate**
 
 ---
 
