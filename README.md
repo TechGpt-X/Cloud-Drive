@@ -9,7 +9,12 @@ Cloud Gallery turns Google Drive folders into a fast, native gallery experience 
 
 ---
 
-## Quick Start: Audit With an AI Agent, Build APK & Connect Google Drive
+## Quick Start (Choose Either Path)
+
+- **Path A — Use Your AI Agent (Recommended & Fastest):** Clone the repo, paste the prompt below to your AI agent to audit security, run tests, build your APK, and output your unique **SHA-1 + Package Name**.
+- **Path B — Build Yourself Manually:** Use Android Studio (no terminal required) or Gradle commands below, copy your **SHA-1** from the app's **Settings** (or `keytool`), and open the direct Google Cloud links in Step 5.
+
+---
 
 ### Step 1 — Clone the Repository
 
@@ -18,9 +23,9 @@ git clone https://github.com/TechGpt-X/Cloud-Drive.git
 cd Cloud-Drive
 ```
 
-### Step 2 — Security Audit & Build (Copy-Paste Prompt for Your AI Agent)
+### Step 2 — Path A: Give Source to Your AI Agent (Security Audit + Build + SHA-1)
 
-Before installing any open-source app with Google Drive access, you can pass this repository to your AI coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, etc.) using this prompt:
+Before installing any open-source app with Google Drive access, pass this folder to your AI coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, etc.) with this prompt:
 
 ```text
 Inspect this entire Android codebase (Cloud Gallery / Cloud Drive) for any security, privacy, or data-loss issues—especially OAuth token handling, LogSanitizer redaction, Android Keystore encryption, ZipSafety path traversal, FileProvider exposure, strict multi-account isolation, and Free Up Device Storage backup verification before local deletion.
@@ -34,11 +39,16 @@ After verifying the security checks:
 
 ---
 
-### Step 3 — Build & Sign Your APK Manually (Alternative to AI Agent)
+### Step 3 — Path B: Build & Sign Yourself (Android Studio or Terminal)
 
-**Prerequisites:** JDK 17, Android SDK 35 (`minSdk = 26`, `targetSdk = 35`), or Android Studio Ladybug+.
+**Prerequisites:** Android Studio Ladybug+ (includes JDK & Android SDK), **or** JDK 17 + Android SDK 35 (`minSdk = 26`, `targetSdk = 35`).
 
-#### Option A: Build a Debug APK (Fastest for Personal Testing)
+#### Option 1: Build in Android Studio (No Terminal Needed)
+1. Open the cloned `Cloud-Drive` folder in **Android Studio** and let Gradle sync finish.
+2. **For Debug APK (quickest):** Click **Build → Build Bundle(s) / APK(s) → Build APK(s)** → output at `app/build/outputs/apk/debug/app-debug.apk`.
+3. **For Signed Release APK:** Click **Build → Generate Signed Bundle / APK → APK → Next → Create new...** → save your `.jks` keystore **outside** the repo → select **release** → **Create** → install the generated `app-release.apk`.
+
+#### Option 2: Build Debug APK via Terminal (Fastest CLI)
 
 - **Windows (PowerShell):**
   ```powershell
@@ -50,7 +60,7 @@ After verifying the security checks:
   ```
 - Output APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-#### Option B: Build a Signed Release APK (R8 Minified & Resource-Shrunk)
+#### Option 3: Build Signed Release APK via Terminal (R8 Minified)
 
 1. Generate your own private `.jks` keystore **outside** the repository (never commit `.jks` files or passwords to Git):
    ```bash
@@ -146,7 +156,13 @@ Open these pages in order using your own Google account to enable Drive access f
    - Click **+ Create Client** → **Application type: Android**.
    - **Package name**: `com.cloudgallery.app` *(or your custom `applicationId` if you modified `app/build.gradle.kts`)*.
    - **SHA-1 certificate fingerprint**: paste **your** SHA-1 from Step 4.
-   - Click **Create**. *(Wait 1–2 minutes for Google's servers to propagate, then open **Cloud Gallery → Accounts → +** and sign in!)*
+   - Click **Create**.
+
+### Step 6 — Install & Sign In
+1. Install your built APK on your Android phone (`app-debug.apk` or `app-release.apk`).
+2. Wait **1–2 minutes** after creating the OAuth client for Google's servers to propagate.
+3. Open **Cloud Gallery → Accounts → +**, select your Test User Gmail, tap **Continue → Allow**, and your Google Drive syncs immediately!  
+   *(Tip: All of these Cloud Console links and your APK's live SHA-1 are also clickable directly inside the app under **Settings → Sign APK, Get SHA-1 & Cloud Setup Links**.)*
 
 ---
 
