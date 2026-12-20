@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Gallery — Google Drive Powered Android Gallery</title>
+  <style>
+    :root { --bg:#ffffff; --surface:#f7f8fa; --ink:#111315; --muted:#525866; --border:#e5e7eb; --accent:#1a56db; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    header, main, footer { max-width: 880px; margin: 0 auto; padding: 24px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-weight: 500; font-size: 14px; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: 34px; line-height: 1.2; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: var(--muted); max-width: 680px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 24px 0 36px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Cloud Gallery</strong>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="https://github.com/TechGpt-X/Cloud-Drive">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>A fast, local-first Android Gallery for your Google Drive.</h1>
+    <p class="subtitle">
+      Cloud Gallery transforms Google Drive folders into an organized photo and video gallery, document viewer, and multi-account cloud file manager—without any third-party backend servers.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/TechGpt-X/Cloud-Drive">View Open-Source Code</a>
+      <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Chronological Photo &amp; Video Grid</h3>
+        <p>Adaptive square thumbnails, month/year sections, pinch-to-zoom full-screen viewer, and Media3 authenticated video streaming.</p>
+      </div>
+      <div class="card">
+        <h3>Strict Multi-Account Isolation</h3>
+        <p>Connect multiple Google accounts with separate quotas, separate sync states, and Unified Gallery turned OFF by default.</p>
+      </div>
+      <div class="card">
+        <h3>PDF, Docs, APK &amp; Archive Previews</h3>
+        <p>Built-in PdfRenderer, Google Docs export to PDF, safe ZIP listing, and APK metadata inspection without auto-install.</p>
+      </div>
+      <div class="card">
+        <h3>Verified Storage Cleanup</h3>
+        <p>Uploads local media, verifies Drive checksum and byte-range retrievability, and requests OS confirmation before freeing device space.</p>
+      </div>
+      <div class="card">
+        <h3>Background WorkManager Transfers</h3>
+        <p>Resumable chunked uploads and byte-range downloads with persistent notifications, pause/resume, and offline file pinning.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy-First Architecture</h3>
+        <p>Official Google Android OAuth, zero intermediate servers, Android Keystore AES-256-GCM vault, and token-redacted diagnostic logs.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Cloud Gallery — Independent Open-Source Android App (not affiliated with Google LLC).</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> &middot;
+      <a href="./terms.html">Terms of Use</a> &middot;
+      <a href="https://github.com/TechGpt-X/Cloud-Drive/issues">Support</a>
+    </span>
+  </footer>
+</body>
+</html>

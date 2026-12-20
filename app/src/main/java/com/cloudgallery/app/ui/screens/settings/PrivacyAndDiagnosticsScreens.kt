@@ -51,7 +51,8 @@ fun PrivacyPolicyScreen(onBack: () -> Unit) {
             "3. Google Drive API Scope" to "Cloud Gallery requests the Google Drive scope (https://www.googleapis.com/auth/drive) solely to list, preview, organize, upload, download, rename, copy, move, and manage files that you explicitly open or act upon.",
             "4. Local Storage Cleanup Safety" to "When using Free Up Device Storage, Cloud Gallery accesses only the media permissions you grant (including Android 14+ Selected Photos Access). Local files are never deleted automatically and are only presented for OS-confirmed deletion after server metadata, size/checksum, and byte-range retrievability verification succeed.",
             "5. Caching, Offline Files & Vault" to "Thumbnails and previews are cached in app-private storage so full original files are not downloaded unnecessarily. Optional Private Vault items are encrypted locally using AES-256-GCM backed by Android Keystore.",
-            "6. Diagnostics & Logs" to "Diagnostic logs automatically redact OAuth tokens, Authorization headers, and email prefixes before display or export. Cloud Gallery never sells or transfers user Drive data to third-party servers."
+            "6. Diagnostics & Logs" to "Diagnostic logs automatically redact OAuth tokens, Authorization headers, and email prefixes before display or export. Cloud Gallery never sells or transfers user Drive data to third-party servers.",
+            "7. Google API Services User Data Policy (Limited Use)" to "Cloud Gallery's use and transfer to any other app of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google Drive data is never used for advertising, data brokering, or generalized AI/ML model training."
         )
     }
 
